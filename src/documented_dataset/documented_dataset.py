@@ -153,9 +153,9 @@ class Documented_Dataset(metaclass = Documented_Dataset_Meta):
         ds = cls._ds.drop_vars(do_not_save).copy()
         ds.to_netcdf(path, engine="h5netcdf")
     @classmethod
-    def compile_and_save(cls,path:str|Path, storage_level = 0):
-        cls.compile(storage_level)
-        cls._save(path)
+    def compile_and_save(cls,path:str|Path, storage_threshold = 0):
+        cls.compile(storage_threshold)
+        cls._save(path, storage_threshold)
     @classmethod
     def load(cls,path:str|Path):
         ds = xr.load_dataset(path)
